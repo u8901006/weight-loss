@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>減重研究日報 - 2026年12月3日（星期四）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffaf2;--line:#d8c5ab;--text:#2b2118;--muted:#766453;--accent:#8c4f2b;--accent-soft:#ead2bf;--card-bg:color-mix(in srgb,var(--surface) 92%,white)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Helvetica Neue",Arial,sans-serif;background:radial-gradient(circle at top,#fff6ea 0,var(--bg) 55%,#ead8c6 100%);color:var(--text);line-height:1.75;min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:60px 32px 80px}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+header{text-align:center;margin-bottom:48px;animation:fadeDown .6s ease-out both}
+header h1{font-size:1.75rem;font-weight:700;color:var(--accent);margin-bottom:4px;letter-spacing:.04em}
+header .date{font-size:1.1rem;color:var(--muted);margin-bottom:8px}
+header .stats{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.85rem;padding:4px 16px;border-radius:20px;font-weight:500}
+section{margin-bottom:40px;animation:fadeUp .6s ease-out both}
+section h2{font-size:1.3rem;font-weight:700;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.card{background:var(--card-bg);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(43,33,24,.06);transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 16px rgba(43,33,24,.1)}
+.card.featured{border-left:3px solid var(--accent)}
+.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-header-simple{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.rank{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.emoji{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+.card-titles{flex:1;min-width:0}
+.zh-title{font-size:1.05rem;font-weight:600;line-height:1.5;margin-bottom:2px}
+.en-title{font-size:.82rem;color:var(--muted);line-height:1.4}
+.zh-title-sm{font-size:.95rem;font-weight:500;line-height:1.5;margin-bottom:1px}
+.en-title-sm{font-size:.78rem;color:var(--muted);line-height:1.35}
+.summary{font-size:.92rem;line-height:1.8;margin-bottom:14px;color:var(--text)}
+.summary-sm{font-size:.85rem;line-height:1.7;margin-bottom:10px;color:var(--text)}
+.pico-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pico-item{background:rgba(140,79,43,.05);border-radius:10px;padding:8px 12px}
+.pico-label{display:block;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.pico-text{display:block;font-size:.82rem;line-height:1.5;color:var(--text)}
+.card-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.utility{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:12px;font-weight:600}
+.utility.high{background:rgba(90,122,58,.1);color:#5a7a3a}
+.utility.mid{background:rgba(159,122,46,.1);color:#9f7a2e}
+.utility.low{background:rgba(118,100,83,.08);color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tag{background:var(--accent-soft);color:var(--accent);font-size:.72rem;padding:2px 10px;border-radius:12px;font-weight:500}
+.pubmed-link{font-size:.8rem;color:var(--accent);text-decoration:none;font-weight:500;white-space:nowrap}
+.pubmed-link:hover{text-decoration:underline}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{width:130px;text-align:right;font-size:.82rem;color:var(--text);flex-shrink:0}
+.bar-track{flex:1;height:20px;background:rgba(216,197,171,.3);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-soft));border-radius:10px;transition:width .4s ease}
+.bar-count{width:30px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.keywords{display:flex;flex-wrap:wrap;gap:8px}
+.keyword-pill{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.78rem;padding:4px 14px;border-radius:16px}
+footer{text-align:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+footer .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+footer .footer-links a{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:500}
+footer .footer-links a:hover{text-decoration:underline}
+footer .footer-meta{font-size:.78rem;color:var(--muted)}
+footer .coffee{display:inline-block;background:#ff813f;color:#fff;font-size:.85rem;padding:6px 18px;border-radius:20px;text-decoration:none;font-weight:500;margin-top:12px}
+footer .coffee:hover{background:#e07030}
+footer .section-divider{height:1px;background:var(--line);margin:20px 0}
+footer .subscribe{text-align:center;margin-bottom:12px}
+footer .subscribe a{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:500}
+footer .subscribe a:hover{text-decoration:underline}
+@media(max-width:600px){
+  .container{padding:32px 16px 48px}
+  header h1{font-size:1.3rem}
+  .card{padding:16px;border-radius:16px}
+  .pico-grid{grid-template-columns:1fr}
+  .bar-label{width:90px;font-size:.75rem}
+  footer .footer-links{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>減重研究日報</h1>
+    <p class="date">2026年12月3日（星期四）</p>
+    <span class="stats">本日收錄 40 篇文獻</span>
+  </header>
+
+  <section style="animation-delay:.1s">
+    <h2>⭐ 今日精選</h2>
+    
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#1</span>
+          <span class="emoji">🔥</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Early weight change and five-year changes in fatty liver index among adults with prediabetes.</h3>
+            <p class="en-title">Early weight change and five-year changes in fatty liver index among adults with prediabetes.</p>
+          </div>
+        </div>
+        <p class="summary">BACKGROUND: Prediabetes with fatty liver is associated with increased cardiometabolic risk, but the long-term impact of early weight change on hepatic outcomes remains unclear. This study investigated</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43121573/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#2</span>
+          <span class="emoji">💊</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Endoscopic Sleeve Gastroplasty as a Multisystem Metabolic Intervention: A Systematic Evidence Mapping Study.</h3>
+            <p class="en-title">Endoscopic Sleeve Gastroplasty as a Multisystem Metabolic Intervention: A Systematic Evidence Mapping Study.</p>
+          </div>
+        </div>
+        <p class="summary">Endoscopic Sleeve Gastroplasty (ESG) is an established minimally invasive treatment for obesity, with emerging evidence suggesting benefits beyond weight loss. However, findings regarding obesity-rela</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43121074/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#3</span>
+          <span class="emoji">🥗</span>
+          <div class="card-titles">
+            <h3 class="zh-title">'Best Health': An International Framework on Treat to Target for Obesity Management.</h3>
+            <p class="en-title">'Best Health': An International Framework on Treat to Target for Obesity Management.</p>
+          </div>
+        </div>
+        <p class="summary">Obesity management requires individualized goals that reflect clinical needs and patient priorities beyond weight loss alone. We developed Best Health, an evidence-informed framework for shared decisi</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43120859/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#4</span>
+          <span class="emoji">🏃</span>
+          <div class="card-titles">
+            <h3 class="zh-title">CSF1R inhibitor PLX5622 affects metabolic function in a-null model of Prader-Willi syndrome.</h3>
+            <p class="en-title">CSF1R inhibitor PLX5622 affects metabolic function in a-null model of Prader-Willi syndrome.</p>
+          </div>
+        </div>
+        <p class="summary">Prader-Willi syndrome (PWS) is a rare genetic disease characterized by developmental delays, intellectual impairment, excessive hunger, obesity and associated metabolic dysfunction, and various behavi</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119884/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#5</span>
+          <span class="emoji">🧠</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Dual-tail 1,3,5-trisubstituted pyrazole benzenesulfonamides as selective mycobacterial &amp;#x3b2;-carbonic anhydrase inhibitors: synthesis, enzyme selectivity and molecular docking studies.</h3>
+            <p class="en-title">Dual-tail 1,3,5-trisubstituted pyrazole benzenesulfonamides as selective mycobacterial &amp;#x3b2;-carbonic anhydrase inhibitors: synthesis, enzyme selectivity and molecular docking studies.</p>
+          </div>
+        </div>
+        <p class="summary">Mycobacterial carbonic anhydrases are essential for the intracellular survival and metabolic adaptation of Mtb, representing attractive yet underexplored therapeutic targets. Sulfonamide-based inhibit</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43118887/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+  </section>
+
+  <section style="animation-delay:.2s">
+    <h2>📚 所有文獻</h2>
+    
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Early weight change and five-year changes in fatty liver index among adults with prediabetes.</h4>
+            <p class="en-title-sm">Early weight change and five-year changes in fatty liver index among adults with prediabetes.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Prediabetes with fatty liver is associated with increased cardiometabolic risk, but the </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43121573/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Endoscopic Sleeve Gastroplasty as a Multisystem Metabolic Intervention: A Systematic Evidence Mapping Study.</h4>
+            <p class="en-title-sm">Endoscopic Sleeve Gastroplasty as a Multisystem Metabolic Intervention: A Systematic Evidence Mapping Study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Endoscopic Sleeve Gastroplasty (ESG) is an established minimally invasive treatment for obesity, wit</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43121074/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">'Best Health': An International Framework on Treat to Target for Obesity Management.</h4>
+            <p class="en-title-sm">'Best Health': An International Framework on Treat to Target for Obesity Management.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Obesity management requires individualized goals that reflect clinical needs and patient priorities </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43120859/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">CSF1R inhibitor PLX5622 affects metabolic function in a-null model of Prader-Willi syndrome.</h4>
+            <p class="en-title-sm">CSF1R inhibitor PLX5622 affects metabolic function in a-null model of Prader-Willi syndrome.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Prader-Willi syndrome (PWS) is a rare genetic disease characterized by developmental delays, intelle</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119884/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Dual-tail 1,3,5-trisubstituted pyrazole benzenesulfonamides as selective mycobacterial &amp;#x3b2;-carbonic anhydrase inhibitors: synthesis, enzyme selectivity and molecular docking studies.</h4>
+            <p class="en-title-sm">Dual-tail 1,3,5-trisubstituted pyrazole benzenesulfonamides as selective mycobacterial &amp;#x3b2;-carbonic anhydrase inhibitors: synthesis, enzyme selectivity and molecular docking studies.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Mycobacterial carbonic anhydrases are essential for the intracellular survival and metabolic adaptat</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43118887/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Gluten-free Diet and Metabolic Dysfunction-associated Steatotic Liver Disease: Mechanisms and Therapeutic Potential.</h4>
+            <p class="en-title-sm">Gluten-free Diet and Metabolic Dysfunction-associated Steatotic Liver Disease: Mechanisms and Therapeutic Potential.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Metabolic dysfunction-associated steatotic liver disease (MASLD) is a chronic liver disease associat</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43121693/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Changes in the frontal QRS-T angle after laparoscopic sleeve gastrectomy in patients with severe obesity: an ambidirectional cohort study.</h4>
+            <p class="en-title-sm">Changes in the frontal QRS-T angle after laparoscopic sleeve gastrectomy in patients with severe obesity: an ambidirectional cohort study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Obesity is associated with a wider frontal QRS-T angle (fQRST), a simple electrocardiogr</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43118536/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Comparative Efficacy and Safety of Approved and Near-Approval Pharmacotherapies for Non-Cirrhotic MASH with F2-F3 Fibrosis: A Systematic Review and Network Meta-Analysis.</h4>
+            <p class="en-title-sm">Comparative Efficacy and Safety of Approved and Near-Approval Pharmacotherapies for Non-Cirrhotic MASH with F2-F3 Fibrosis: A Systematic Review and Network Meta-Analysis.</p>
+          </div>
+        </div>
+        <p class="summary-sm">INTRODUCTION: Metabolic Dysfunction-Associated Steatohepatitis (MASH) is a progressive cardiometabol</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43114083/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Body composition and achieved doses of antiobesity pharmacoterapy after 24 weeks of treatment: a multicenter retrospective study in internal medicine clinics.</h4>
+            <p class="en-title-sm">Body composition and achieved doses of antiobesity pharmacoterapy after 24 weeks of treatment: a multicenter retrospective study in internal medicine clinics.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Anti-obesity pharmacotherapy with semaglutide and tirzepatide induces substantial weight</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43122405/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Obesity, Immunometabolism, and Cancer: The Role of Metabolic Surgery in Risk Reduction and Prevention: A Narrative Review.</h4>
+            <p class="en-title-sm">Obesity, Immunometabolism, and Cancer: The Role of Metabolic Surgery in Risk Reduction and Prevention: A Narrative Review.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Obesity is increasingly recognized as a systemic immunometabolic driver of cancer. Chronic meta-infl</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43120248/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Impact of a Family-Based Health Promoting Intervention on Cardiometabolic Risk Markers in Partners of Women With Prior Gestational Diabetes: A Secondary Analysis of the Face-It Randomised Controlled Trial.</h4>
+            <p class="en-title-sm">Impact of a Family-Based Health Promoting Intervention on Cardiometabolic Risk Markers in Partners of Women With Prior Gestational Diabetes: A Secondary Analysis of the Face-It Randomised Controlled Trial.</p>
+          </div>
+        </div>
+        <p class="summary-sm">AIM: Partners of women with gestational diabetes (GDM) have an increased risk of cardiometabolic dis</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43122327/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Mass Spectrometry-Based Multiomic Profiling Defines Proteome, Lipidome, and Metabolome Remodeling in IFN-&amp;#x3b3; and LPS-Stimulated BV-2 Microglial Cells.</h4>
+            <p class="en-title-sm">Mass Spectrometry-Based Multiomic Profiling Defines Proteome, Lipidome, and Metabolome Remodeling in IFN-&amp;#x3b3; and LPS-Stimulated BV-2 Microglial Cells.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Microglial inflammatory activation is accompanied by extensive molecular remodeling, yet proteomic, </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43122870/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Semaglutide and ophthalmic adverse events: signal detection and clinical characterization from disproportionality analysis.</h4>
+            <p class="en-title-sm">Semaglutide and ophthalmic adverse events: signal detection and clinical characterization from disproportionality analysis.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Semaglutide, a glucagon-like peptide-1 (GLP-1) receptor agonist widely prescribed for ty</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43120203/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Incisionless Magnetic Duodenoileostomy Diversion: Retrospective Pooled Multicenter Outcomes Across Three Magnet Lengths.</h4>
+            <p class="en-title-sm">Incisionless Magnetic Duodenoileostomy Diversion: Retrospective Pooled Multicenter Outcomes Across Three Magnet Lengths.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Magnetic compression rather than the stapled technique avoids retained foreign materials</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43120855/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">[Clinical diagnosis and treatment guidelines for obesity-related comorbidities (2026 edition)].</h4>
+            <p class="en-title-sm">[Clinical diagnosis and treatment guidelines for obesity-related comorbidities (2026 edition)].</p>
+          </div>
+        </div>
+        <p class="summary-sm">Obesity is not only an independent metabolic disease but also a &quot;common soil&quot; for multiple chronic n</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119414/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">TMAO as a therapeutic target for cognitive impairment: Origin, pathogenesis, and clinical translation.</h4>
+            <p class="en-title-sm">TMAO as a therapeutic target for cognitive impairment: Origin, pathogenesis, and clinical translation.</p>
+          </div>
+        </div>
+        <p class="summary-sm">The pathogenesis of cognitive impairment remains incompletely defined, and increasing evidence sugge</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119320/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Participation in a digital weight-management program increases eating restraint, and reduces disinhibition, eating disorder behaviors, and hunger in adults with overweight or obesity: a randomized controlled trial.</h4>
+            <p class="en-title-sm">Participation in a digital weight-management program increases eating restraint, and reduces disinhibition, eating disorder behaviors, and hunger in adults with overweight or obesity: a randomized controlled trial.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Outcomes from commercial weight management programs (CP) have focused mainly on weight l</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119072/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">GLP-1-based Therapies in Obesity: Phenotype-first Care Across the Cardiovascular-kidney-liver-metabolic Continuum.</h4>
+            <p class="en-title-sm">GLP-1-based Therapies in Obesity: Phenotype-first Care Across the Cardiovascular-kidney-liver-metabolic Continuum.</p>
+          </div>
+        </div>
+        <p class="summary-sm">PURPOSE OF REVIEW: Obesity contributes to cardiovascular, kidney, and liver disease, but trial evide</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43117480/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Redefining dietary approaches in the era of nutrient-stimulated hormone therapies.</h4>
+            <p class="en-title-sm">Redefining dietary approaches in the era of nutrient-stimulated hormone therapies.</p>
+          </div>
+        </div>
+        <p class="summary-sm">INTRODUCTION: Medical nutrition therapy (MNT) as a component of intensive health behaviour and lifes</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43117038/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">GLP-1 receptor agonists and cancer prevention: host-mediated mechanisms beyond weight loss.</h4>
+            <p class="en-title-sm">GLP-1 receptor agonists and cancer prevention: host-mediated mechanisms beyond weight loss.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Incretins are gut-derived hormones released after eating which stimulate insulin secretion, suppress</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43116574/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">A BRINP3-derived peptide suppresses food ingestion without taste aversion.</h4>
+            <p class="en-title-sm">A BRINP3-derived peptide suppresses food ingestion without taste aversion.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Energy balance is controlled by neural and endocrine pathways, yet the circuits that selectively sup</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43118931/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Glucagon-Like Peptide-1 (GLP-1) Receptor Agonist Use Is Associated with Increased Odds of Tendon Injury Across Multiple Tendon Groups: A Propensity-Matched Analysis of Over 2.4 Million Patients.</h4>
+            <p class="en-title-sm">Glucagon-Like Peptide-1 (GLP-1) Receptor Agonist Use Is Associated with Increased Odds of Tendon Injury Across Multiple Tendon Groups: A Propensity-Matched Analysis of Over 2.4 Million Patients.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) are widely prescribed for type-2 d</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43118249/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Psychological and Social Considerations Post-GLP-1 Receptor Agonist Use.</h4>
+            <p class="en-title-sm">Psychological and Social Considerations Post-GLP-1 Receptor Agonist Use.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Glucagon-like peptide-1 (GLP-1) agonist medications and their variants have been lauded as a revolut</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43117922/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Tirzepatide in Craniopharyngioma-Related Hypothalamic Obesity: A Matched-Control, Prospective, Pilot Study.</h4>
+            <p class="en-title-sm">Tirzepatide in Craniopharyngioma-Related Hypothalamic Obesity: A Matched-Control, Prospective, Pilot Study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">AIMS: To assess tirzepatide-associated weight and body-composition changes in craniopharyngioma-rela</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43114964/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Differential Modulation of the Ghrelin-LEAP2 Axis According to Bariatric Procedure and Weight-Loss Outcomes.</h4>
+            <p class="en-title-sm">Differential Modulation of the Ghrelin-LEAP2 Axis According to Bariatric Procedure and Weight-Loss Outcomes.</p>
+          </div>
+        </div>
+        <p class="summary-sm">INTRODUCTION: Inter-individual variability in weight loss and metabolic improvement after bariatric </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43121064/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Improvement of myocardial mechano-energetic efficiency in severe obesity: a longitudinal study of bariatric surgery effects.</h4>
+            <p class="en-title-sm">Improvement of myocardial mechano-energetic efficiency in severe obesity: a longitudinal study of bariatric surgery effects.</p>
+          </div>
+        </div>
+        <p class="summary-sm">AIMS: Indexed myocardial mechano-energetic efficiency (MEEi) is an indirect echocardiographic index </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119801/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">The Edinburgh Diabetes Remission Study (EDRS): Underpinning Hypothesis and Protocol for a Prospective Mechanistic Study of Reversible Pancreatic Lipotoxicity During Diet-Induced Remission of Obesity-Associated Type 2 Diabetes.</h4>
+            <p class="en-title-sm">The Edinburgh Diabetes Remission Study (EDRS): Underpinning Hypothesis and Protocol for a Prospective Mechanistic Study of Reversible Pancreatic Lipotoxicity During Diet-Induced Remission of Obesity-Associated Type 2 Diabetes.</p>
+          </div>
+        </div>
+        <p class="summary-sm">AIMS: Type 2 diabetes (T2D) is characterised by insulin resistance, ectopic fat accumulation and pro</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43114925/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">The Clinical Utility of Delay Discounting and Demand as Therapeutic Targets for Improving Health Behaviors: Protocol for a Scoping Review.</h4>
+            <p class="en-title-sm">The Clinical Utility of Delay Discounting and Demand as Therapeutic Targets for Improving Health Behaviors: Protocol for a Scoping Review.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Our health is shaped by diverse behaviors, including tobacco, alcohol, and other substan</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43118340/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Mindful eating: What is it? A brief review of terminological conceptualization, instruments and interventions in children and adolescents.</h4>
+            <p class="en-title-sm">Mindful eating: What is it? A brief review of terminological conceptualization, instruments and interventions in children and adolescents.</p>
+          </div>
+        </div>
+        <p class="summary-sm">In recent decades, interventions based on mindful eating in the child and adolescent population have</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43116460/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Dual roles of ROS in cellular senescence and aging-related disease.</h4>
+            <p class="en-title-sm">Dual roles of ROS in cellular senescence and aging-related disease.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Reactive oxygen species (ROS) have traditionally been regarded as major drivers of aging</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119292/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Molecular Mechanisms of Chlamydial Hijacking of Host Energy and Metabolic Networks.</h4>
+            <p class="en-title-sm">Molecular Mechanisms of Chlamydial Hijacking of Host Energy and Metabolic Networks.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Chlamydia spp. are obligate intracellular bacteria with highly reduced genomes, rendering them large</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119239/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Association of Tirzepatide with Unintended Pregnancy, Reproductive System and Breast Disorders: A Real-World Pharmacovigilance Study Based on the FAERS Database.</h4>
+            <p class="en-title-sm">Association of Tirzepatide with Unintended Pregnancy, Reproductive System and Breast Disorders: A Real-World Pharmacovigilance Study Based on the FAERS Database.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Tirzepatide, the first-in-class dual glucose-dependent insulinotropic polypeptide (GIP)/</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119116/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">A higher dietary protein intake preserves fat-free mass during energy restriction-induced weight loss in individuals with overweight or obesity: a systematic review, meta-analysis, and meta-regression.</h4>
+            <p class="en-title-sm">A higher dietary protein intake preserves fat-free mass during energy restriction-induced weight loss in individuals with overweight or obesity: a systematic review, meta-analysis, and meta-regression.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: A higher dietary protein intake is often advocated to preserve fat-free mass during ener</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119536/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Obesity care in the glucagon-like peptide-1 era, part 2: Clinical, patient, and system factors shaping treatment decision-making.</h4>
+            <p class="en-title-sm">Obesity care in the glucagon-like peptide-1 era, part 2: Clinical, patient, and system factors shaping treatment decision-making.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Effective pharmacologic therapies are available for obesity, but clinical, patient-relat</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43116095/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Recruitment Successes and Challenges in the Long-Term Effectiveness of the Anti-Obesity Medication Phentermine (LEAP) Trial.</h4>
+            <p class="en-title-sm">Recruitment Successes and Challenges in the Long-Term Effectiveness of the Anti-Obesity Medication Phentermine (LEAP) Trial.</p>
+          </div>
+        </div>
+        <p class="summary-sm">UNLABELLED: Clinical trial recruitment remains challenging, with fewer than half of trials meeting e</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43115561/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Parental History of Bariatric Surgery Is Associated With Greater Severity of Obesity and Cardiometabolic Comorbidity in Children.</h4>
+            <p class="en-title-sm">Parental History of Bariatric Surgery Is Associated With Greater Severity of Obesity and Cardiometabolic Comorbidity in Children.</p>
+          </div>
+        </div>
+        <p class="summary-sm">The impact of parental history of bariatric surgery on the degree of obesity and related morbidity o</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43118897/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Longitudinal Changes in Hepatic Steatosis After Roux-en-Y Gastric Bypass: A Pilot Study Using Automated CT Analysis.</h4>
+            <p class="en-title-sm">Longitudinal Changes in Hepatic Steatosis After Roux-en-Y Gastric Bypass: A Pilot Study Using Automated CT Analysis.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Roux-en-Y gastric bypass (RYGB) weight loss is associated with marked improvements in me</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43115457/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Green-Mediterranean diet and pancreatic fat loss: a secondary post hoc magnetic resonance imaging-based analysis of the 18-month Dietary Intervention Randomized Controlled Trial Polyphenols Unprocessed Study (DIRECT-PLUS).</h4>
+            <p class="en-title-sm">Green-Mediterranean diet and pancreatic fat loss: a secondary post hoc magnetic resonance imaging-based analysis of the 18-month Dietary Intervention Randomized Controlled Trial Polyphenols Unprocessed Study (DIRECT-PLUS).</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: The role of diet in pancreatic fat (PF) accumulation and pancreatic volume (PV) remains </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119537/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">(R)-1,3-butanediol (S)-lactate ester improves insulin sensitivity, modulates appetite hormones, and reduces urea excretion: a randomized controlled crossover trial in adults with obesity.</h4>
+            <p class="en-title-sm">(R)-1,3-butanediol (S)-lactate ester improves insulin sensitivity, modulates appetite hormones, and reduces urea excretion: a randomized controlled crossover trial in adults with obesity.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Lactate and ketone bodies, such as (R)-&amp;#x3b2;-hydroxybutyrate (&amp;#x3b2;HB), are central </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119525/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Polyphenol supplementation in severe obesity: defining its role before bariatric surgery.</h4>
+            <p class="en-title-sm">Polyphenol supplementation in severe obesity: defining its role before bariatric surgery.</p>
+          </div>
+        </div>
+        <p class="summary-sm">摘要 unavailable</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43119808/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+  </section>
+
+  <section style="animation-delay:.3s">
+    <h2>📊 主題分布</h2>
+    
+        <div class="bar-row">
+          <span class="bar-label">減重研究</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="bar-count">40</span>
+        </div>
+  </section>
+
+  <section style="animation-delay:.4s">
+    <h2>🏷️ 熱門關鍵字</h2>
+    <div class="keywords"><span class="keyword-pill">weight loss</span><span class="keyword-pill">obesity</span></div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.leepsyclinic.com/" target="_blank">🏥 李政洋身心診所</a>
+      <a href="https://blog.leepsyclinic.com/" target="_blank">📬 訂閱電子報</a>
+    </div>
+    <div class="section-divider"></div>
+    <a class="coffee" href="https://buymeacoffee.com/CYlee" target="_blank">☕ Buy Me a Coffee</a>
+    <div class="section-divider"></div>
+    <p class="footer-meta">
+      Powered by NVIDIA Nemotron 3 &middot; 資料來源：PubMed &middot;
+      <a href="https://github.com/u8901006/weight-loss" target="_blank" style="color:var(--muted)">GitHub</a>
+    </p>
+  </footer>
+</div>
+</body>
+</html>
