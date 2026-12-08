@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>減重研究日報 - 2026年12月8日（星期二）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffaf2;--line:#d8c5ab;--text:#2b2118;--muted:#766453;--accent:#8c4f2b;--accent-soft:#ead2bf;--card-bg:color-mix(in srgb,var(--surface) 92%,white)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Helvetica Neue",Arial,sans-serif;background:radial-gradient(circle at top,#fff6ea 0,var(--bg) 55%,#ead8c6 100%);color:var(--text);line-height:1.75;min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:60px 32px 80px}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+header{text-align:center;margin-bottom:48px;animation:fadeDown .6s ease-out both}
+header h1{font-size:1.75rem;font-weight:700;color:var(--accent);margin-bottom:4px;letter-spacing:.04em}
+header .date{font-size:1.1rem;color:var(--muted);margin-bottom:8px}
+header .stats{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.85rem;padding:4px 16px;border-radius:20px;font-weight:500}
+section{margin-bottom:40px;animation:fadeUp .6s ease-out both}
+section h2{font-size:1.3rem;font-weight:700;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.card{background:var(--card-bg);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(43,33,24,.06);transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 16px rgba(43,33,24,.1)}
+.card.featured{border-left:3px solid var(--accent)}
+.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-header-simple{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.rank{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.emoji{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+.card-titles{flex:1;min-width:0}
+.zh-title{font-size:1.05rem;font-weight:600;line-height:1.5;margin-bottom:2px}
+.en-title{font-size:.82rem;color:var(--muted);line-height:1.4}
+.zh-title-sm{font-size:.95rem;font-weight:500;line-height:1.5;margin-bottom:1px}
+.en-title-sm{font-size:.78rem;color:var(--muted);line-height:1.35}
+.summary{font-size:.92rem;line-height:1.8;margin-bottom:14px;color:var(--text)}
+.summary-sm{font-size:.85rem;line-height:1.7;margin-bottom:10px;color:var(--text)}
+.pico-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pico-item{background:rgba(140,79,43,.05);border-radius:10px;padding:8px 12px}
+.pico-label{display:block;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.pico-text{display:block;font-size:.82rem;line-height:1.5;color:var(--text)}
+.card-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.utility{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:12px;font-weight:600}
+.utility.high{background:rgba(90,122,58,.1);color:#5a7a3a}
+.utility.mid{background:rgba(159,122,46,.1);color:#9f7a2e}
+.utility.low{background:rgba(118,100,83,.08);color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tag{background:var(--accent-soft);color:var(--accent);font-size:.72rem;padding:2px 10px;border-radius:12px;font-weight:500}
+.pubmed-link{font-size:.8rem;color:var(--accent);text-decoration:none;font-weight:500;white-space:nowrap}
+.pubmed-link:hover{text-decoration:underline}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{width:130px;text-align:right;font-size:.82rem;color:var(--text);flex-shrink:0}
+.bar-track{flex:1;height:20px;background:rgba(216,197,171,.3);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-soft));border-radius:10px;transition:width .4s ease}
+.bar-count{width:30px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.keywords{display:flex;flex-wrap:wrap;gap:8px}
+.keyword-pill{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.78rem;padding:4px 14px;border-radius:16px}
+footer{text-align:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+footer .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+footer .footer-links a{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:500}
+footer .footer-links a:hover{text-decoration:underline}
+footer .footer-meta{font-size:.78rem;color:var(--muted)}
+footer .coffee{display:inline-block;background:#ff813f;color:#fff;font-size:.85rem;padding:6px 18px;border-radius:20px;text-decoration:none;font-weight:500;margin-top:12px}
+footer .coffee:hover{background:#e07030}
+footer .section-divider{height:1px;background:var(--line);margin:20px 0}
+footer .subscribe{text-align:center;margin-bottom:12px}
+footer .subscribe a{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:500}
+footer .subscribe a:hover{text-decoration:underline}
+@media(max-width:600px){
+  .container{padding:32px 16px 48px}
+  header h1{font-size:1.3rem}
+  .card{padding:16px;border-radius:16px}
+  .pico-grid{grid-template-columns:1fr}
+  .bar-label{width:90px;font-size:.75rem}
+  footer .footer-links{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>減重研究日報</h1>
+    <p class="date">2026年12月8日（星期二）</p>
+    <span class="stats">本日收錄 38 篇文獻</span>
+  </header>
+
+  <section style="animation-delay:.1s">
+    <h2>⭐ 今日精選</h2>
+    
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#1</span>
+          <span class="emoji">🔥</span>
+          <div class="card-titles">
+            <h3 class="zh-title">The Burden and Sociodemographic Distribution of Chronic Pain and High-Impact Chronic Pain in Sweden: Evidence From a Population-Based Study.</h3>
+            <p class="en-title">The Burden and Sociodemographic Distribution of Chronic Pain and High-Impact Chronic Pain in Sweden: Evidence From a Population-Based Study.</p>
+          </div>
+        </div>
+        <p class="summary">BACKGROUND: Despite the substantial health and economic consequences, the evidence on the epidemiology and longitudinal course of chronic pain by impact level remains insufficiently studied. This stud</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43145654/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#2</span>
+          <span class="emoji">💊</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Comparison of body composition changes between phentermine/topiramate extended-release and liraglutide 3.0&amp;#x202f;mg therapy during 6-month treatment.</h3>
+            <p class="en-title">Comparison of body composition changes between phentermine/topiramate extended-release and liraglutide 3.0&amp;#x202f;mg therapy during 6-month treatment.</p>
+          </div>
+        </div>
+        <p class="summary">OBJECTIVE: To compare 6-month changes in body composition associated with phentermine/topiramate extended-release (PHEN/TPM) and liraglutide 3.0&amp;#x202f;mg. METHODS: We retrospectively analyzed adults </p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43149456/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#3</span>
+          <span class="emoji">🥗</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Obesity in hospitalized adults: what the internist needs to know.</h3>
+            <p class="en-title">Obesity in hospitalized adults: what the internist needs to know.</p>
+          </div>
+        </div>
+        <p class="summary">Obesity is a chronic, complex, relapsing disease increasingly encountered in hospital medicine. It is associated with higher hospitalization rates, longer length of stay, greater resource use, and wor</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43149372/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#4</span>
+          <span class="emoji">🏃</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Care Delivery and DRG-Based Revenue and Process Analysis of Inpatient Body-Contouring Surgery after massive Weight Loss at a German University Hospital: DRG-Based Cohort Study (2013-2023).</h3>
+            <p class="en-title">Care Delivery and DRG-Based Revenue and Process Analysis of Inpatient Body-Contouring Surgery after massive Weight Loss at a German University Hospital: DRG-Based Cohort Study (2013-2023).</p>
+          </div>
+        </div>
+        <p class="summary">BACKGROUND: Post&amp;#x2011;bariatric body contouring is an integral component of obesity care. More than one billion people live with obesity worldwide, and about one quarter of German adults are affecte</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148968/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#5</span>
+          <span class="emoji">🧠</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Beyond Lean Mass: The Underappreciated Role of Skeletal Muscle in Physiological Resilience and Healthspan.</h3>
+            <p class="en-title">Beyond Lean Mass: The Underappreciated Role of Skeletal Muscle in Physiological Resilience and Healthspan.</p>
+          </div>
+        </div>
+        <p class="summary">Twenty years ago, Dr. Robert R. Wolfe proposed that skeletal muscle represented an underappreciated target tissue for promoting health and preventing disease. Since then, the importance of muscle to m</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148797/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+  </section>
+
+  <section style="animation-delay:.2s">
+    <h2>📚 所有文獻</h2>
+    
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">The Burden and Sociodemographic Distribution of Chronic Pain and High-Impact Chronic Pain in Sweden: Evidence From a Population-Based Study.</h4>
+            <p class="en-title-sm">The Burden and Sociodemographic Distribution of Chronic Pain and High-Impact Chronic Pain in Sweden: Evidence From a Population-Based Study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Despite the substantial health and economic consequences, the evidence on the epidemiolo</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43145654/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Comparison of body composition changes between phentermine/topiramate extended-release and liraglutide 3.0&amp;#x202f;mg therapy during 6-month treatment.</h4>
+            <p class="en-title-sm">Comparison of body composition changes between phentermine/topiramate extended-release and liraglutide 3.0&amp;#x202f;mg therapy during 6-month treatment.</p>
+          </div>
+        </div>
+        <p class="summary-sm">OBJECTIVE: To compare 6-month changes in body composition associated with phentermine/topiramate ext</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43149456/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Obesity in hospitalized adults: what the internist needs to know.</h4>
+            <p class="en-title-sm">Obesity in hospitalized adults: what the internist needs to know.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Obesity is a chronic, complex, relapsing disease increasingly encountered in hospital medicine. It i</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43149372/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Care Delivery and DRG-Based Revenue and Process Analysis of Inpatient Body-Contouring Surgery after massive Weight Loss at a German University Hospital: DRG-Based Cohort Study (2013-2023).</h4>
+            <p class="en-title-sm">Care Delivery and DRG-Based Revenue and Process Analysis of Inpatient Body-Contouring Surgery after massive Weight Loss at a German University Hospital: DRG-Based Cohort Study (2013-2023).</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Post&amp;#x2011;bariatric body contouring is an integral component of obesity care. More tha</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148968/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Beyond Lean Mass: The Underappreciated Role of Skeletal Muscle in Physiological Resilience and Healthspan.</h4>
+            <p class="en-title-sm">Beyond Lean Mass: The Underappreciated Role of Skeletal Muscle in Physiological Resilience and Healthspan.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Twenty years ago, Dr. Robert R. Wolfe proposed that skeletal muscle represented an underappreciated </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148797/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Impressions of energy intake reduction differ by measurement method in a three-arm weight loss trial.</h4>
+            <p class="en-title-sm">Impressions of energy intake reduction differ by measurement method in a three-arm weight loss trial.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Different measures of energy intake (EI) may lead to different conclusions about EI redu</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148796/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">The Impact of Digital Health Interventions on Eating Behavior Traits in Adults With Overweight or Obesity: Systematic Review and Meta-Analysis of Randomized Controlled Trials.</h4>
+            <p class="en-title-sm">The Impact of Digital Health Interventions on Eating Behavior Traits in Adults With Overweight or Obesity: Systematic Review and Meta-Analysis of Randomized Controlled Trials.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Digital health interventions are increasingly used for weight management, but their effe</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148170/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Rosiglitazone-supplemented pre-overwintering high-fat diet promotes adipocyte hyperplasia and alleviates body weight loss, health impairment, and muscle texture deterioration in overwintering grass carp (Ctenopharyngodon idellus).</h4>
+            <p class="en-title-sm">Rosiglitazone-supplemented pre-overwintering high-fat diet promotes adipocyte hyperplasia and alleviates body weight loss, health impairment, and muscle texture deterioration in overwintering grass carp (Ctenopharyngodon idellus).</p>
+          </div>
+        </div>
+        <p class="summary-sm">High-fat diets (HFDs) are widely applied for pre-overwintering fattening in fish, although numerous </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43147438/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Baseline Circulating Branched-Chain Amino Acids Are Associated with the Magnitude of Changes in Glucose Metabolism and Inflammatory Cytokines Following Weight Loss in Overweight/Obese Adults.</h4>
+            <p class="en-title-sm">Baseline Circulating Branched-Chain Amino Acids Are Associated with the Magnitude of Changes in Glucose Metabolism and Inflammatory Cytokines Following Weight Loss in Overweight/Obese Adults.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: This study aimed to investigate whether pre-intervention circulating levels of branched-</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146708/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Dose-Dependent Hepatotoxicity of Semaglutide-Epigallocatechin-3-Gallate Co-Administration in Rats: Biochemical, Histopathological and In Silico Evidence.</h4>
+            <p class="en-title-sm">Dose-Dependent Hepatotoxicity of Semaglutide-Epigallocatechin-3-Gallate Co-Administration in Rats: Biochemical, Histopathological and In Silico Evidence.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Rising obesity and type 2 diabetes have increased the use of GLP-1 receptor agonists such as semaglu</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43149514/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Stability and Transitions of Phenotypic Diabetes Clusters During Glucose-Lowering Therapy in the GRADE Clinical Trial.</h4>
+            <p class="en-title-sm">Stability and Transitions of Phenotypic Diabetes Clusters During Glucose-Lowering Therapy in the GRADE Clinical Trial.</p>
+          </div>
+        </div>
+        <p class="summary-sm">OBJECTIVE: Phenotype-based clustering of type 2 diabetes offers promise for precision medicine, but </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43147780/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Erythroferrone (ERFE) is a Novel Regulator of Human Fat Mass and Distribution through BMP Signalling.</h4>
+            <p class="en-title-sm">Erythroferrone (ERFE) is a Novel Regulator of Human Fat Mass and Distribution through BMP Signalling.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Abdominal fat accumulation is associated with adverse cardiometabolic outcomes, whereas gluteofemora</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146940/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Movement Behaviors and Sleep Patterns in Non-Obese Girls With Premature Adrenarche: A BEGRADE Study.</h4>
+            <p class="en-title-sm">Movement Behaviors and Sleep Patterns in Non-Obese Girls With Premature Adrenarche: A BEGRADE Study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">CONTEXT: The relationship between movement behaviors, sleep and premature adrenarche (PA) are not we</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43145977/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Equine Obesity: A Narrative Review of Current Evidence.</h4>
+            <p class="en-title-sm">Equine Obesity: A Narrative Review of Current Evidence.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Equine obesity has become an important health and welfare concern, with prevalence estimates reachin</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148851/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Maternal pre-pregnancy Clostridium butyricum reprograms intergenerational gut microbiota and attenuates high-fat-induced tryptophan metabolic disorders via the gut-brain axis.</h4>
+            <p class="en-title-sm">Maternal pre-pregnancy Clostridium butyricum reprograms intergenerational gut microbiota and attenuates high-fat-induced tryptophan metabolic disorders via the gut-brain axis.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Maternal pre-pregnancy obesity is increasingly recognized as a critical risk factor for long-term me</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148832/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Infertility: a consequence of infections.</h4>
+            <p class="en-title-sm">Infertility: a consequence of infections.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Infertility, affecting 8-12% of couples worldwide, is a significant health issue with profound socia</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43147361/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Gut microbiome and body symptoms covary with lifestyle: implications for microbiome-informed health management.</h4>
+            <p class="en-title-sm">Gut microbiome and body symptoms covary with lifestyle: implications for microbiome-informed health management.</p>
+          </div>
+        </div>
+        <p class="summary-sm">The gut microbiome is thought to mediate the relationship between lifestyle and health, but whether </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146997/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Female Head-of-Household Status and Cardiovascular Risk Among Women in Argentina: Evidence from the National Survey of Risk Factors (2005-2018).</h4>
+            <p class="en-title-sm">Female Head-of-Household Status and Cardiovascular Risk Among Women in Argentina: Evidence from the National Survey of Risk Factors (2005-2018).</p>
+          </div>
+        </div>
+        <p class="summary-sm">INTRODUCTION: Female head-of-household status may reflect sex-specific social and economic roles tha</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148490/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">COVID-19 Related Outcomes by Race and Ethnicity in Utah: A Population-Based Cohort Study.</h4>
+            <p class="en-title-sm">COVID-19 Related Outcomes by Race and Ethnicity in Utah: A Population-Based Cohort Study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: The COVID-19 pandemic disproportionately affected marginalized populations in the United</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43147469/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Undernutrition and cardiovascular risk among adolescents: A descriptive study in a community school in Southeastern M&amp;#xe9;xico.</h4>
+            <p class="en-title-sm">Undernutrition and cardiovascular risk among adolescents: A descriptive study in a community school in Southeastern M&amp;#xe9;xico.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BackgroundThe coexistence of short stature and excess adiposity constitutes the so-called double bur</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146754/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Tmetabolic regulation in inflammatory bowel disease.</h4>
+            <p class="en-title-sm">Tmetabolic regulation in inflammatory bowel disease.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Inflammatory bowel disease (IBD) is driven by chronic intestinal inflammation and loss of immune tol</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43149433/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Pharmacotherapies Approved For Treatment of Youth with Type 2 Diabetes Mellitus, a Practical Review.</h4>
+            <p class="en-title-sm">Pharmacotherapies Approved For Treatment of Youth with Type 2 Diabetes Mellitus, a Practical Review.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Rates of type 2 diabetes mellitus (T2DM) in children and adolescents continue to rise. Compared with</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43147533/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Weight and Body-Composition Outcomes in a Nurse-Led Weight-Management Service: A Real-World Retrospective Evaluation.</h4>
+            <p class="en-title-sm">Weight and Body-Composition Outcomes in a Nurse-Led Weight-Management Service: A Real-World Retrospective Evaluation.</p>
+          </div>
+        </div>
+        <p class="summary-sm">AIMS: Incretin-based therapies can produce substantial weight loss, and semaglutide is now recommend</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43145603/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Health- and Diabetes-Related Quality of Life in Adolescents with Youth-Onset Type 2 Diabetes Treated with Phentermine/Topiramate.</h4>
+            <p class="en-title-sm">Health- and Diabetes-Related Quality of Life in Adolescents with Youth-Onset Type 2 Diabetes Treated with Phentermine/Topiramate.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Adolescents with obesity and type 2 diabetes (T2D) report reduced quality of life (QoL). This second</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43144881/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Creating healthy food environments in English local government: what happens after a 'window of opportunity' opens? A qualitative study.</h4>
+            <p class="en-title-sm">Creating healthy food environments in English local government: what happens after a 'window of opportunity' opens? A qualitative study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Food environment policies aim to promote easy access to affordable, healthy food, while limiting the</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43144648/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">RETRACTED: Han et al. Alteration of Microbiome Profile by D-Allulose in Amelioration of High-Fat-Diet-Induced Obesity in Mice.2020,, 352.</h4>
+            <p class="en-title-sm">RETRACTED: Han et al. Alteration of Microbiome Profile by D-Allulose in Amelioration of High-Fat-Diet-Induced Obesity in Mice.2020,, 352.</p>
+          </div>
+        </div>
+        <p class="summary-sm">The journal retracts the article titled &quot;Alteration of Microbiome Profile by D-Allulose in Ameliorat</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146840/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">The multifaceted role of lncRNA LUCAT1 in human cancers: a review of molecular mechanisms and therapeutic potential.</h4>
+            <p class="en-title-sm">The multifaceted role of lncRNA LUCAT1 in human cancers: a review of molecular mechanisms and therapeutic potential.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Long noncoding RNAs (lncRNAs) are key regulators of cancer biology, and lung cancer-associated trans</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43145308/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Phytochemical-metformin combinations in breast cancer: a comprehensive review of mechanistic insights and therapeutic strategies.</h4>
+            <p class="en-title-sm">Phytochemical-metformin combinations in breast cancer: a comprehensive review of mechanistic insights and therapeutic strategies.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Breast cancer heterogeneity, metabolic plasticity, and multidrug resistance prevent sustained respon</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148439/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">The feasibility and acceptability of a novel multidisciplinary model of care in the non-surgical management of hip and knee osteoarthritis within a community setting: a pilot study.</h4>
+            <p class="en-title-sm">The feasibility and acceptability of a novel multidisciplinary model of care in the non-surgical management of hip and knee osteoarthritis within a community setting: a pilot study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Despite clinical guidelines recommending exercise and weight management as primary metho</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43148521/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Ultrasound assessment of carotid structural and functional changes following bariatric surgery in patients with uncomplicated obesity.</h4>
+            <p class="en-title-sm">Ultrasound assessment of carotid structural and functional changes following bariatric surgery in patients with uncomplicated obesity.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Obesity is an independent risk factor for cardiovascular disease and is associated with </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146103/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Potential Therapeutic Role of Luliconazole Against Azole-Resistant Invasive Aspergillosis in a Murine Model.</h4>
+            <p class="en-title-sm">Potential Therapeutic Role of Luliconazole Against Azole-Resistant Invasive Aspergillosis in a Murine Model.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Invasive aspergillosis (IA) is associated with significant morbidity and mortality. Alth</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146712/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Modulation of Intestinal Microbiota: Research for Helianthus Tuberosus L. Ethanol Extract to Alleviate Hyperglycemia in T2DM Mice.</h4>
+            <p class="en-title-sm">Modulation of Intestinal Microbiota: Research for Helianthus Tuberosus L. Ethanol Extract to Alleviate Hyperglycemia in T2DM Mice.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Helianthus tuberosus L. exhibits a spectrum of biological activities, encompassing antioxidant, hypo</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43145677/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Exosomal Lipid Cargo and Metabolic Reprogramming: Orchestrating the Transition of MSCs and Fibroblasts Into Cancer-Associated Fibroblasts (CAFs).</h4>
+            <p class="en-title-sm">Exosomal Lipid Cargo and Metabolic Reprogramming: Orchestrating the Transition of MSCs and Fibroblasts Into Cancer-Associated Fibroblasts (CAFs).</p>
+          </div>
+        </div>
+        <p class="summary-sm">Cancer-associated fibroblasts (CAFs) are major regulators of tumor progression, metabolic adaptation</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43149523/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Food insecurity and cardiovascular disease risk in aging women: Evidence from the Cebu longitudinal health and nutrition survey.</h4>
+            <p class="en-title-sm">Food insecurity and cardiovascular disease risk in aging women: Evidence from the Cebu longitudinal health and nutrition survey.</p>
+          </div>
+        </div>
+        <p class="summary-sm">This longitudinal study examined the association of food insecurity with anthropometric changes and </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43147837/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Is a Traditional Lifestyle Approach Still the Foundation of Obesity Treatment in People with Obstructive Sleep Apnea?</h4>
+            <p class="en-title-sm">Is a Traditional Lifestyle Approach Still the Foundation of Obesity Treatment in People with Obstructive Sleep Apnea?</p>
+          </div>
+        </div>
+        <p class="summary-sm">摘要 unavailable</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146795/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Obesity is not a choice: biological vulnerability in an obesogenic environment.</h4>
+            <p class="en-title-sm">Obesity is not a choice: biological vulnerability in an obesogenic environment.</p>
+          </div>
+        </div>
+        <p class="summary-sm">摘要 unavailable</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43146401/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Correction: Obesity, Immunometabolism, and Cancer: The Role of Metabolic Surgery in Risk Reduction and Prevention: A Narrative Review.</h4>
+            <p class="en-title-sm">Correction: Obesity, Immunometabolism, and Cancer: The Role of Metabolic Surgery in Risk Reduction and Prevention: A Narrative Review.</p>
+          </div>
+        </div>
+        <p class="summary-sm">摘要 unavailable</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43147502/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">From microbial signatures to functional drivers: rethinking gut microbiome research in obesity.</h4>
+            <p class="en-title-sm">From microbial signatures to functional drivers: rethinking gut microbiome research in obesity.</p>
+          </div>
+        </div>
+        <p class="summary-sm">摘要 unavailable</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43149528/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+  </section>
+
+  <section style="animation-delay:.3s">
+    <h2>📊 主題分布</h2>
+    
+        <div class="bar-row">
+          <span class="bar-label">減重研究</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="bar-count">38</span>
+        </div>
+  </section>
+
+  <section style="animation-delay:.4s">
+    <h2>🏷️ 熱門關鍵字</h2>
+    <div class="keywords"><span class="keyword-pill">weight loss</span><span class="keyword-pill">obesity</span></div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.leepsyclinic.com/" target="_blank">🏥 李政洋身心診所</a>
+      <a href="https://blog.leepsyclinic.com/" target="_blank">📬 訂閱電子報</a>
+    </div>
+    <div class="section-divider"></div>
+    <a class="coffee" href="https://buymeacoffee.com/CYlee" target="_blank">☕ Buy Me a Coffee</a>
+    <div class="section-divider"></div>
+    <p class="footer-meta">
+      Powered by NVIDIA Nemotron 3 &middot; 資料來源：PubMed &middot;
+      <a href="https://github.com/u8901006/weight-loss" target="_blank" style="color:var(--muted)">GitHub</a>
+    </p>
+  </footer>
+</div>
+</body>
+</html>
