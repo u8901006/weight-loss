@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>減重研究日報 - 2026年12月18日（星期五）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffaf2;--line:#d8c5ab;--text:#2b2118;--muted:#766453;--accent:#8c4f2b;--accent-soft:#ead2bf;--card-bg:color-mix(in srgb,var(--surface) 92%,white)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Helvetica Neue",Arial,sans-serif;background:radial-gradient(circle at top,#fff6ea 0,var(--bg) 55%,#ead8c6 100%);color:var(--text);line-height:1.75;min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:60px 32px 80px}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+header{text-align:center;margin-bottom:48px;animation:fadeDown .6s ease-out both}
+header h1{font-size:1.75rem;font-weight:700;color:var(--accent);margin-bottom:4px;letter-spacing:.04em}
+header .date{font-size:1.1rem;color:var(--muted);margin-bottom:8px}
+header .stats{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.85rem;padding:4px 16px;border-radius:20px;font-weight:500}
+section{margin-bottom:40px;animation:fadeUp .6s ease-out both}
+section h2{font-size:1.3rem;font-weight:700;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.card{background:var(--card-bg);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(43,33,24,.06);transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 16px rgba(43,33,24,.1)}
+.card.featured{border-left:3px solid var(--accent)}
+.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-header-simple{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.rank{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.emoji{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+.card-titles{flex:1;min-width:0}
+.zh-title{font-size:1.05rem;font-weight:600;line-height:1.5;margin-bottom:2px}
+.en-title{font-size:.82rem;color:var(--muted);line-height:1.4}
+.zh-title-sm{font-size:.95rem;font-weight:500;line-height:1.5;margin-bottom:1px}
+.en-title-sm{font-size:.78rem;color:var(--muted);line-height:1.35}
+.summary{font-size:.92rem;line-height:1.8;margin-bottom:14px;color:var(--text)}
+.summary-sm{font-size:.85rem;line-height:1.7;margin-bottom:10px;color:var(--text)}
+.pico-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pico-item{background:rgba(140,79,43,.05);border-radius:10px;padding:8px 12px}
+.pico-label{display:block;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.pico-text{display:block;font-size:.82rem;line-height:1.5;color:var(--text)}
+.card-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.utility{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:12px;font-weight:600}
+.utility.high{background:rgba(90,122,58,.1);color:#5a7a3a}
+.utility.mid{background:rgba(159,122,46,.1);color:#9f7a2e}
+.utility.low{background:rgba(118,100,83,.08);color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tag{background:var(--accent-soft);color:var(--accent);font-size:.72rem;padding:2px 10px;border-radius:12px;font-weight:500}
+.pubmed-link{font-size:.8rem;color:var(--accent);text-decoration:none;font-weight:500;white-space:nowrap}
+.pubmed-link:hover{text-decoration:underline}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{width:130px;text-align:right;font-size:.82rem;color:var(--text);flex-shrink:0}
+.bar-track{flex:1;height:20px;background:rgba(216,197,171,.3);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-soft));border-radius:10px;transition:width .4s ease}
+.bar-count{width:30px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.keywords{display:flex;flex-wrap:wrap;gap:8px}
+.keyword-pill{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.78rem;padding:4px 14px;border-radius:16px}
+footer{text-align:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+footer .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+footer .footer-links a{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:500}
+footer .footer-links a:hover{text-decoration:underline}
+footer .footer-meta{font-size:.78rem;color:var(--muted)}
+footer .coffee{display:inline-block;background:#ff813f;color:#fff;font-size:.85rem;padding:6px 18px;border-radius:20px;text-decoration:none;font-weight:500;margin-top:12px}
+footer .coffee:hover{background:#e07030}
+footer .section-divider{height:1px;background:var(--line);margin:20px 0}
+footer .subscribe{text-align:center;margin-bottom:12px}
+footer .subscribe a{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:500}
+footer .subscribe a:hover{text-decoration:underline}
+@media(max-width:600px){
+  .container{padding:32px 16px 48px}
+  header h1{font-size:1.3rem}
+  .card{padding:16px;border-radius:16px}
+  .pico-grid{grid-template-columns:1fr}
+  .bar-label{width:90px;font-size:.75rem}
+  footer .footer-links{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>減重研究日報</h1>
+    <p class="date">2026年12月18日（星期五）</p>
+    <span class="stats">本日收錄 38 篇文獻</span>
+  </header>
+
+  <section style="animation-delay:.1s">
+    <h2>⭐ 今日精選</h2>
+    
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#1</span>
+          <span class="emoji">🔥</span>
+          <div class="card-titles">
+            <h3 class="zh-title">GLP-1 Receptor Agonists as Treatments for Idiopathic Intracranial Hypertension: A Narrative Review and Appraisal of the Evidence.</h3>
+            <p class="en-title">GLP-1 Receptor Agonists as Treatments for Idiopathic Intracranial Hypertension: A Narrative Review and Appraisal of the Evidence.</p>
+          </div>
+        </div>
+        <p class="summary">Weight loss is the only known disease-modifying and potentially curative treatment for obese/overweight individuals with idiopathic intracranial hypertension (IIH). Suggested weight loss goals for thi</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204814/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#2</span>
+          <span class="emoji">💊</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Repurposing GLP-1-Based Therapies for Idiopathic Intracranial Hypertension.</h3>
+            <p class="en-title">Repurposing GLP-1-Based Therapies for Idiopathic Intracranial Hypertension.</p>
+          </div>
+        </div>
+        <p class="summary">Idiopathic intracranial hypertension (IIH) is a disorder of sustained, pathologically elevated intracranial pressure (ICP) without an identifiable structural, infectious, inflammatory, hydrocephalic, </p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204813/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#3</span>
+          <span class="emoji">🥗</span>
+          <div class="card-titles">
+            <h3 class="zh-title">[It is time to update theory of type 2 diabetes mellitus].</h3>
+            <p class="en-title">[It is time to update theory of type 2 diabetes mellitus].</p>
+          </div>
+        </div>
+        <p class="summary">Type 2 diabetes mellitus (T2DM), traditionally known as adult-onset diabetes, is closely associated with obesity and aging. Its early pathophysiological features include hyperglycemia accompanied by h</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199232/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#4</span>
+          <span class="emoji">🏃</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Vitamin D and central precocious puberty: permissive and amplifying roles in neuroendocrine and peripheral metabolic networks.</h3>
+            <p class="en-title">Vitamin D and central precocious puberty: permissive and amplifying roles in neuroendocrine and peripheral metabolic networks.</p>
+          </div>
+        </div>
+        <p class="summary">Central precocious puberty (CPP) results from premature pulsatile activation of the hypothalamic-pituitary-gonadal (HPG) axis. The high prevalence of vitamin D (VitD) insufficiency has drawn attention</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199366/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#5</span>
+          <span class="emoji">🧠</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Large Language Model Analysis of Baseline Speech to Predict 6-Month Clinical Outcomes in a Lifestyle Medicine Intervention: Prospective Cohort Study.</h3>
+            <p class="en-title">Large Language Model Analysis of Baseline Speech to Predict 6-Month Clinical Outcomes in a Lifestyle Medicine Intervention: Prospective Cohort Study.</p>
+          </div>
+        </div>
+        <p class="summary">BACKGROUND: Lifestyle medicine interventions are effective for promoting weight loss and preventing disease, but treatment outcomes vary dramatically. Understanding at the start of treatment who is li</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204866/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+  </section>
+
+  <section style="animation-delay:.2s">
+    <h2>📚 所有文獻</h2>
+    
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">GLP-1 Receptor Agonists as Treatments for Idiopathic Intracranial Hypertension: A Narrative Review and Appraisal of the Evidence.</h4>
+            <p class="en-title-sm">GLP-1 Receptor Agonists as Treatments for Idiopathic Intracranial Hypertension: A Narrative Review and Appraisal of the Evidence.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Weight loss is the only known disease-modifying and potentially curative treatment for obese/overwei</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204814/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Repurposing GLP-1-Based Therapies for Idiopathic Intracranial Hypertension.</h4>
+            <p class="en-title-sm">Repurposing GLP-1-Based Therapies for Idiopathic Intracranial Hypertension.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Idiopathic intracranial hypertension (IIH) is a disorder of sustained, pathologically elevated intra</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204813/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">[It is time to update theory of type 2 diabetes mellitus].</h4>
+            <p class="en-title-sm">[It is time to update theory of type 2 diabetes mellitus].</p>
+          </div>
+        </div>
+        <p class="summary-sm">Type 2 diabetes mellitus (T2DM), traditionally known as adult-onset diabetes, is closely associated </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199232/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Vitamin D and central precocious puberty: permissive and amplifying roles in neuroendocrine and peripheral metabolic networks.</h4>
+            <p class="en-title-sm">Vitamin D and central precocious puberty: permissive and amplifying roles in neuroendocrine and peripheral metabolic networks.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Central precocious puberty (CPP) results from premature pulsatile activation of the hypothalamic-pit</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199366/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Large Language Model Analysis of Baseline Speech to Predict 6-Month Clinical Outcomes in a Lifestyle Medicine Intervention: Prospective Cohort Study.</h4>
+            <p class="en-title-sm">Large Language Model Analysis of Baseline Speech to Predict 6-Month Clinical Outcomes in a Lifestyle Medicine Intervention: Prospective Cohort Study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Lifestyle medicine interventions are effective for promoting weight loss and preventing </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204866/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Fitbit-Derived Sleep Duration and Step Count Trajectories Before and After Glucagon-Like Peptide-1 Receptor Agonist Initiation in the All of Us Research Program, With Wearable Data Engineering Insights: Interrupted Time Series Analysis.</h4>
+            <p class="en-title-sm">Fitbit-Derived Sleep Duration and Step Count Trajectories Before and After Glucagon-Like Peptide-1 Receptor Agonist Initiation in the All of Us Research Program, With Wearable Data Engineering Insights: Interrupted Time Series Analysis.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Glucagon-like peptide-1 receptor agonists (GLP-1RAs) produce substantial weight loss tha</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204841/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">andanticoccidial efficacy ofendocarp methanolic extract in mice.</h4>
+            <p class="en-title-sm">andanticoccidial efficacy ofendocarp methanolic extract in mice.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Natural products represent promising sources of alternative antiparasitic agents, although their saf</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43202432/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Chronic Pain: The Rising Obesity-related Comorbidity.</h4>
+            <p class="en-title-sm">Chronic Pain: The Rising Obesity-related Comorbidity.</p>
+          </div>
+        </div>
+        <p class="summary-sm">PURPOSE OF REVIEW: This review aims to explore the pain processing mechanisms in populations with ob</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199723/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Starvation Ketoacidosis Caused by Off-Label Use of Tirzepatide in Non-Obese Patients Without Diabetes: Two Cases and a Literature Review.</h4>
+            <p class="en-title-sm">Starvation Ketoacidosis Caused by Off-Label Use of Tirzepatide in Non-Obese Patients Without Diabetes: Two Cases and a Literature Review.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Tirzepatide is a dual agonist of glucose-dependent insulinotropic polypeptide (GIP) and glucagon-lik</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199139/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Dual GLP-1/GIP receptor agonist tirzepatide improves glycaemia and metabolic burden in a mouse model of double diabetes.</h4>
+            <p class="en-title-sm">Dual GLP-1/GIP receptor agonist tirzepatide improves glycaemia and metabolic burden in a mouse model of double diabetes.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Obesity and insulin resistance are increasingly prevalent in type 1 diabetes, resulting in a 'double</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43203087/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Development of Novel GLP-1 Peptide Semi-Synthesis Strategies.</h4>
+            <p class="en-title-sm">Development of Novel GLP-1 Peptide Semi-Synthesis Strategies.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Incretin therapeutics such as semaglutide and tirzepatide have transformed diabetes and obesity care</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43202887/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Waist circumference and waist-height ratio versus body mass index and the risks of 78 diseases and multimorbidity: A cohort study with replication.</h4>
+            <p class="en-title-sm">Waist circumference and waist-height ratio versus body mass index and the risks of 78 diseases and multimorbidity: A cohort study with replication.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Body mass index (BMI) has been linked to the risk for multiple long-term conditions (MLT</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204603/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Heat stress in adults with obesity: From mechanisms to methodological considerations.</h4>
+            <p class="en-title-sm">Heat stress in adults with obesity: From mechanisms to methodological considerations.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Over one billion people worldwide are affected by obesity, a number projected to increase, while, du</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204228/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Global Trends in Digital Behavior Change Interventions for Overweight and Obesity: Bibliometric and Scoping Review.</h4>
+            <p class="en-title-sm">Global Trends in Digital Behavior Change Interventions for Overweight and Obesity: Bibliometric and Scoping Review.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Obesity represents a major global public health challenge. Digital behavior change inter</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204745/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Threat of Utility Shutoff and Lack of Broadband Internet as Neighborhood-Level Correlates of Cardiovascular Risk, US, 2024.</h4>
+            <p class="en-title-sm">Threat of Utility Shutoff and Lack of Broadband Internet as Neighborhood-Level Correlates of Cardiovascular Risk, US, 2024.</p>
+          </div>
+        </div>
+        <p class="summary-sm">INTRODUCTION: Cardiovascular disease (CVD) is the leading cause of death in the US. Few studies isol</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43204074/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Reoxygenation Induces VDAC1 and Non-canonical EGFR Signalling in Highly Proliferative Glioma Cells.</h4>
+            <p class="en-title-sm">Reoxygenation Induces VDAC1 and Non-canonical EGFR Signalling in Highly Proliferative Glioma Cells.</p>
+          </div>
+        </div>
+        <p class="summary-sm">High-grade gliomas are aggressive tumours of the central nervous system (CNS), characterised by hypo</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43203395/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Initial Development of a Microsimulation Model for Health Impact Assessment in the Netherlands: Validation for BMI and Type 2 Diabetes.</h4>
+            <p class="en-title-sm">Initial Development of a Microsimulation Model for Health Impact Assessment in the Netherlands: Validation for BMI and Type 2 Diabetes.</p>
+          </div>
+        </div>
+        <p class="summary-sm">INTRODUCTION: Individual-level health impact assessment (HIA) models are well-suited to estimate the</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43200847/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Tumor-infiltrating regulatory T cells: heterogeneity, adaptation, and therapeutic resistance.</h4>
+            <p class="en-title-sm">Tumor-infiltrating regulatory T cells: heterogeneity, adaptation, and therapeutic resistance.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Regulatory T cells (Tregs) maintain immune tolerance, but within tumors, they can become dominant su</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199297/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Sustained blood pressure reduction after discontinuation of digital therapeutics: 48-week follow-up data from the B-INDEX study.</h4>
+            <p class="en-title-sm">Sustained blood pressure reduction after discontinuation of digital therapeutics: 48-week follow-up data from the B-INDEX study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Digital therapeutics (DTx) for hypertension have shown antihypertensive efficacy. However, whether t</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199557/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Postoperative Weight Loss and Cholelithiasis After Metabolic and Bariatric Surgery: A Systematic Review and Meta-analysis.</h4>
+            <p class="en-title-sm">Postoperative Weight Loss and Cholelithiasis After Metabolic and Bariatric Surgery: A Systematic Review and Meta-analysis.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: The association between postoperative weight-loss magnitude and cholelithiasis after met</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198849/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">A content analysis of #PrenatalBody posts on TikTok and Rednote.</h4>
+            <p class="en-title-sm">A content analysis of #PrenatalBody posts on TikTok and Rednote.</p>
+          </div>
+        </div>
+        <p class="summary-sm">A content analysis was conducted of 682 posts about body image during pregnancy, with 341 posts from</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198188/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Obesity hypoventilation syndrome in the incretin era: when can positive airway pressure be de-escalated?</h4>
+            <p class="en-title-sm">Obesity hypoventilation syndrome in the incretin era: when can positive airway pressure be de-escalated?</p>
+          </div>
+        </div>
+        <p class="summary-sm">The expanding use of potent incretin-based therapies is creating a new clinical scenario in obesity </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199696/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Clinical outcomes associated with glucagon-like peptide-1-based therapies following hospitalization for heart failure with preserved ejection fraction.</h4>
+            <p class="en-title-sm">Clinical outcomes associated with glucagon-like peptide-1-based therapies following hospitalization for heart failure with preserved ejection fraction.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Glucagon-like peptide-1 (GLP-1)-based therapies improve symptoms and functional status i</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198885/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">A rationally designed GLP-1/glucagon/GIP receptor tri-agonist with reduced glucagon receptor potency improves metabolic outcomes in obese and diabetic mice.</h4>
+            <p class="en-title-sm">A rationally designed GLP-1/glucagon/GIP receptor tri-agonist with reduced glucagon receptor potency improves metabolic outcomes in obese and diabetic mice.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Glucagon-like peptide-1 receptor (GLP-1R) agonists are widely used for the treatment of type 2 diabe</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198650/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Glucagon-like peptide-1 receptor agonists in group 2 pulmonary hypertension.</h4>
+            <p class="en-title-sm">Glucagon-like peptide-1 receptor agonists in group 2 pulmonary hypertension.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Group 2 pulmonary hypertension (PH) due to left heart disease is the most common PH subt</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198306/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">One-year metabolic liver outcomes after sleeve gastrectomy versus Roux-en-Y gastric bypass in adults with Metabolic Dysfunction-Associated Steatotic Liver Disease: a retrospective cohort study.</h4>
+            <p class="en-title-sm">One-year metabolic liver outcomes after sleeve gastrectomy versus Roux-en-Y gastric bypass in adults with Metabolic Dysfunction-Associated Steatotic Liver Disease: a retrospective cohort study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: There is a scarcity of comparative data on the liver-related outcomes of sleeve gastrect</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198848/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Longitudinal analysis reveals microbiome-associated metabolic recovery after sleeve gastrectomy.</h4>
+            <p class="en-title-sm">Longitudinal analysis reveals microbiome-associated metabolic recovery after sleeve gastrectomy.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Sleeve gastrectomy (SG) effectively treats severe obesity and metabolic disorders, yet the molecular</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198526/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Circadian regulation of adipose tissue: thermogenesis, adipogenesis, and metabolic implications.</h4>
+            <p class="en-title-sm">Circadian regulation of adipose tissue: thermogenesis, adipogenesis, and metabolic implications.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: The thermogenic, lipogenic, and endocrine functions of adipose tissue are temporally coo</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43200569/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Effects of moderate high-fat diet on brain and retinal autofluorescence in the female and male rat.</h4>
+            <p class="en-title-sm">Effects of moderate high-fat diet on brain and retinal autofluorescence in the female and male rat.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Chronic high-fat diet (HFD) causes inflammation and increases the risk of a variety of diseases in h</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198721/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">School- and Community-Based Intervention Increased Physical Activity and Decreased Screen Time in Children From High-Risk Families in Europe: Findings From the Feel4Diabetes Study.</h4>
+            <p class="en-title-sm">School- and Community-Based Intervention Increased Physical Activity and Decreased Screen Time in Children From High-Risk Families in Europe: Findings From the Feel4Diabetes Study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Regular physical activity (PA) and limited screen time are essential for children's deve</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198512/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Adaptive thermogenesis requires release of an mA-dependent translational block by IMP2/IGF2BP2.</h4>
+            <p class="en-title-sm">Adaptive thermogenesis requires release of an mA-dependent translational block by IMP2/IGF2BP2.</p>
+          </div>
+        </div>
+        <p class="summary-sm">The mobilization of thermogenic capacity in brown adipose tissue (BAT) requires a burst of UCP1 prot</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199655/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Gastrointestinal and hepatobiliary safety of glucagon-like peptide-1 receptor agonists in patients with type 2 diabetes after bariatric surgery.</h4>
+            <p class="en-title-sm">Gastrointestinal and hepatobiliary safety of glucagon-like peptide-1 receptor agonists in patients with type 2 diabetes after bariatric surgery.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) are increasingly used in patients </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43199457/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Beyond the brain: pharmacobiology and therapeutic targeting of peripheral brain-derived neurotrophic factor (BDNF) in health and disease.</h4>
+            <p class="en-title-sm">Beyond the brain: pharmacobiology and therapeutic targeting of peripheral brain-derived neurotrophic factor (BDNF) in health and disease.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Brain-derived neurotrophic factor (BDNF) is traditionally viewed as a central neurotrophin, yet BDNF</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198647/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Protein lactylation and ferroptosis: Molecular crosstalk, disease contexts, and therapeutic prospects.</h4>
+            <p class="en-title-sm">Protein lactylation and ferroptosis: Molecular crosstalk, disease contexts, and therapeutic prospects.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Ferroptosis is an iron-dependent, lipid-peroxidation-driven form of regulated cell death with contex</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198281/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">A mouse model of weight regain after semaglutide discontinuation and its attenuation by mazindol.</h4>
+            <p class="en-title-sm">A mouse model of weight regain after semaglutide discontinuation and its attenuation by mazindol.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Potent new-generation anti-obesity medications have transformed obesity treatment. However, rapid an</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198451/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Altered hypothalamic subregion resting-state functional connectivity in Prader-Willi Syndrome.</h4>
+            <p class="en-title-sm">Altered hypothalamic subregion resting-state functional connectivity in Prader-Willi Syndrome.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Hyperphagia and the associated risk of severe obesity are significant challenges for individuals wit</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43198422/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Considering Attitudes, Needs and Desires of Patients with Overweight and Obesity: Results from an Online Survey Towards Multimodal Treatment Offers.</h4>
+            <p class="en-title-sm">Considering Attitudes, Needs and Desires of Patients with Overweight and Obesity: Results from an Online Survey Towards Multimodal Treatment Offers.</p>
+          </div>
+        </div>
+        <p class="summary-sm">PURPOSE: Obesity treatments often lack consideration of the desires and preferences of patients with</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43201976/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">[Continuity of obesity care: tensions between the formal organization of the healthcare network and care pathways of users of the Brazilian Unified National Health System].</h4>
+            <p class="en-title-sm">[Continuity of obesity care: tensions between the formal organization of the healthcare network and care pathways of users of the Brazilian Unified National Health System].</p>
+          </div>
+        </div>
+        <p class="summary-sm">The formal organization of Healthcare Networks within the Brazilian Unified National Health System (</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43202990/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+  </section>
+
+  <section style="animation-delay:.3s">
+    <h2>📊 主題分布</h2>
+    
+        <div class="bar-row">
+          <span class="bar-label">減重研究</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="bar-count">38</span>
+        </div>
+  </section>
+
+  <section style="animation-delay:.4s">
+    <h2>🏷️ 熱門關鍵字</h2>
+    <div class="keywords"><span class="keyword-pill">weight loss</span><span class="keyword-pill">obesity</span></div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.leepsyclinic.com/" target="_blank">🏥 李政洋身心診所</a>
+      <a href="https://blog.leepsyclinic.com/" target="_blank">📬 訂閱電子報</a>
+    </div>
+    <div class="section-divider"></div>
+    <a class="coffee" href="https://buymeacoffee.com/CYlee" target="_blank">☕ Buy Me a Coffee</a>
+    <div class="section-divider"></div>
+    <p class="footer-meta">
+      Powered by NVIDIA Nemotron 3 &middot; 資料來源：PubMed &middot;
+      <a href="https://github.com/u8901006/weight-loss" target="_blank" style="color:var(--muted)">GitHub</a>
+    </p>
+  </footer>
+</div>
+</body>
+</html>
