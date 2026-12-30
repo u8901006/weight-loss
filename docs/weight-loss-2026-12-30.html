@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>減重研究日報 - 2026年12月30日（星期三）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e8;--surface:#fffaf2;--line:#d8c5ab;--text:#2b2118;--muted:#766453;--accent:#8c4f2b;--accent-soft:#ead2bf;--card-bg:color-mix(in srgb,var(--surface) 92%,white)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans TC","PingFang TC","Helvetica Neue",Arial,sans-serif;background:radial-gradient(circle at top,#fff6ea 0,var(--bg) 55%,#ead8c6 100%);color:var(--text);line-height:1.75;min-height:100vh}
+.container{max-width:880px;margin:0 auto;padding:60px 32px 80px}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+header{text-align:center;margin-bottom:48px;animation:fadeDown .6s ease-out both}
+header h1{font-size:1.75rem;font-weight:700;color:var(--accent);margin-bottom:4px;letter-spacing:.04em}
+header .date{font-size:1.1rem;color:var(--muted);margin-bottom:8px}
+header .stats{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.85rem;padding:4px 16px;border-radius:20px;font-weight:500}
+section{margin-bottom:40px;animation:fadeUp .6s ease-out both}
+section h2{font-size:1.3rem;font-weight:700;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.card{background:var(--card-bg);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(43,33,24,.06);transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 16px rgba(43,33,24,.1)}
+.card.featured{border-left:3px solid var(--accent)}
+.card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card-header-simple{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.rank{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.emoji{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+.card-titles{flex:1;min-width:0}
+.zh-title{font-size:1.05rem;font-weight:600;line-height:1.5;margin-bottom:2px}
+.en-title{font-size:.82rem;color:var(--muted);line-height:1.4}
+.zh-title-sm{font-size:.95rem;font-weight:500;line-height:1.5;margin-bottom:1px}
+.en-title-sm{font-size:.78rem;color:var(--muted);line-height:1.35}
+.summary{font-size:.92rem;line-height:1.8;margin-bottom:14px;color:var(--text)}
+.summary-sm{font-size:.85rem;line-height:1.7;margin-bottom:10px;color:var(--text)}
+.pico-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pico-item{background:rgba(140,79,43,.05);border-radius:10px;padding:8px 12px}
+.pico-label{display:block;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.pico-text{display:block;font-size:.82rem;line-height:1.5;color:var(--text)}
+.card-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.utility{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:12px;font-weight:600}
+.utility.high{background:rgba(90,122,58,.1);color:#5a7a3a}
+.utility.mid{background:rgba(159,122,46,.1);color:#9f7a2e}
+.utility.low{background:rgba(118,100,83,.08);color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tag{background:var(--accent-soft);color:var(--accent);font-size:.72rem;padding:2px 10px;border-radius:12px;font-weight:500}
+.pubmed-link{font-size:.8rem;color:var(--accent);text-decoration:none;font-weight:500;white-space:nowrap}
+.pubmed-link:hover{text-decoration:underline}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{width:130px;text-align:right;font-size:.82rem;color:var(--text);flex-shrink:0}
+.bar-track{flex:1;height:20px;background:rgba(216,197,171,.3);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-soft));border-radius:10px;transition:width .4s ease}
+.bar-count{width:30px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.keywords{display:flex;flex-wrap:wrap;gap:8px}
+.keyword-pill{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.78rem;padding:4px 14px;border-radius:16px}
+footer{text-align:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+footer .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+footer .footer-links a{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:500}
+footer .footer-links a:hover{text-decoration:underline}
+footer .footer-meta{font-size:.78rem;color:var(--muted)}
+footer .coffee{display:inline-block;background:#ff813f;color:#fff;font-size:.85rem;padding:6px 18px;border-radius:20px;text-decoration:none;font-weight:500;margin-top:12px}
+footer .coffee:hover{background:#e07030}
+footer .section-divider{height:1px;background:var(--line);margin:20px 0}
+footer .subscribe{text-align:center;margin-bottom:12px}
+footer .subscribe a{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:500}
+footer .subscribe a:hover{text-decoration:underline}
+@media(max-width:600px){
+  .container{padding:32px 16px 48px}
+  header h1{font-size:1.3rem}
+  .card{padding:16px;border-radius:16px}
+  .pico-grid{grid-template-columns:1fr}
+  .bar-label{width:90px;font-size:.75rem}
+  footer .footer-links{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>減重研究日報</h1>
+    <p class="date">2026年12月30日（星期三）</p>
+    <span class="stats">本日收錄 19 篇文獻</span>
+  </header>
+
+  <section style="animation-delay:.1s">
+    <h2>⭐ 今日精選</h2>
+    
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#1</span>
+          <span class="emoji">🔥</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Impact of Paternal Health on Pregnancy Outcomes: A Comprehensive Review.</h3>
+            <p class="en-title">Impact of Paternal Health on Pregnancy Outcomes: A Comprehensive Review.</p>
+          </div>
+        </div>
+        <p class="summary">AIM: In the past, reproductive research has focused more on maternal factors than on paternal health. However, emerging evidence suggests that paternal preconception health significantly influences pr</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251775/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#2</span>
+          <span class="emoji">💊</span>
+          <div class="card-titles">
+            <h3 class="zh-title">LAM/TREM2Macrophages Manage Lipid Overload by Exporting Lipid Droplets Through the Generation of Pores in the Plasma Membrane.</h3>
+            <p class="en-title">LAM/TREM2Macrophages Manage Lipid Overload by Exporting Lipid Droplets Through the Generation of Pores in the Plasma Membrane.</p>
+          </div>
+        </div>
+        <p class="summary">Macrophages are central to tissue homeostasis and repair, in part through the release of extracellular vesicles (EVs) that shape immune responses. Among macrophage subpopulations, TREM2-expressing lip</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251710/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#3</span>
+          <span class="emoji">🥗</span>
+          <div class="card-titles">
+            <h3 class="zh-title">A prospective randomized pilot study of palliative pancreatic duct stenting in patients with inoperable pancreatic cancer.</h3>
+            <p class="en-title">A prospective randomized pilot study of palliative pancreatic duct stenting in patients with inoperable pancreatic cancer.</p>
+          </div>
+        </div>
+        <p class="summary">BACKGROUND AND AIMS: Pancreatic cancer is usually diagnosed at an advanced stage, when management is primarily palliative. Pancreatic duct (PD) stenting relieves chronic pancreatitis pain and has been</p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43252435/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#4</span>
+          <span class="emoji">🏃</span>
+          <div class="card-titles">
+            <h3 class="zh-title">Glucagon-Like Peptide-1 Receptor Agonists and Head and Neck Cancer.</h3>
+            <p class="en-title">Glucagon-Like Peptide-1 Receptor Agonists and Head and Neck Cancer.</p>
+          </div>
+        </div>
+        <p class="summary">BACKGROUND: Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) are associated with reduced risk of several obesity-associated malignancies, yet their association with head and neck cancer (HNC) is </p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43252856/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="rank">#5</span>
+          <span class="emoji">🧠</span>
+          <div class="card-titles">
+            <h3 class="zh-title">The Access and Use of GLP-1 Receptor Agonists in People With Eating Disorders in the UK: A Multiple Method Study.</h3>
+            <p class="en-title">The Access and Use of GLP-1 Receptor Agonists in People With Eating Disorders in the UK: A Multiple Method Study.</p>
+          </div>
+        </div>
+        <p class="summary">OBJECTIVE: To explore the use, access, and motivations of individuals with eating disorders (EDs) attempting to access Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) prescribed for weight loss </p>
+        
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">Patient</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Intervention</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Comparison</span><span class="pico-text">-</span></div>
+        <div class="pico-item"><span class="pico-label">Outcome</span><span class="pico-text">-</span></div>
+      </div>
+        <div class="card-footer">
+          <span class="utility mid">臨床實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43253346/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+  </section>
+
+  <section style="animation-delay:.2s">
+    <h2>📚 所有文獻</h2>
+    
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Impact of Paternal Health on Pregnancy Outcomes: A Comprehensive Review.</h4>
+            <p class="en-title-sm">Impact of Paternal Health on Pregnancy Outcomes: A Comprehensive Review.</p>
+          </div>
+        </div>
+        <p class="summary-sm">AIM: In the past, reproductive research has focused more on maternal factors than on paternal health</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251775/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">LAM/TREM2Macrophages Manage Lipid Overload by Exporting Lipid Droplets Through the Generation of Pores in the Plasma Membrane.</h4>
+            <p class="en-title-sm">LAM/TREM2Macrophages Manage Lipid Overload by Exporting Lipid Droplets Through the Generation of Pores in the Plasma Membrane.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Macrophages are central to tissue homeostasis and repair, in part through the release of extracellul</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251710/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">A prospective randomized pilot study of palliative pancreatic duct stenting in patients with inoperable pancreatic cancer.</h4>
+            <p class="en-title-sm">A prospective randomized pilot study of palliative pancreatic duct stenting in patients with inoperable pancreatic cancer.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND AND AIMS: Pancreatic cancer is usually diagnosed at an advanced stage, when management is</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43252435/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Glucagon-Like Peptide-1 Receptor Agonists and Head and Neck Cancer.</h4>
+            <p class="en-title-sm">Glucagon-Like Peptide-1 Receptor Agonists and Head and Neck Cancer.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) are associated with reduced risk o</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43252856/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">The Access and Use of GLP-1 Receptor Agonists in People With Eating Disorders in the UK: A Multiple Method Study.</h4>
+            <p class="en-title-sm">The Access and Use of GLP-1 Receptor Agonists in People With Eating Disorders in the UK: A Multiple Method Study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">OBJECTIVE: To explore the use, access, and motivations of individuals with eating disorders (EDs) at</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43253346/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Endothelial ICAM-1 Upregulation Mediates Immune Cell Infiltration in Colitis via Microbiota Induced Activation.</h4>
+            <p class="en-title-sm">Endothelial ICAM-1 Upregulation Mediates Immune Cell Infiltration in Colitis via Microbiota Induced Activation.</p>
+          </div>
+        </div>
+        <p class="summary-sm">INTRODUCTION: Acute colitis is characterized by intestinal inflammation, epithelial barrier disrupti</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43253119/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">TRIM28 Modulates FOXA1 SUMOylation and Metabolic Adaptation Associated with Enzalutamide Resistance in Castration-Resistant Prostate Cancer.</h4>
+            <p class="en-title-sm">TRIM28 Modulates FOXA1 SUMOylation and Metabolic Adaptation Associated with Enzalutamide Resistance in Castration-Resistant Prostate Cancer.</p>
+          </div>
+        </div>
+        <p class="summary-sm">The transition from hormone-sensitive prostate cancer to castration-resistant prostate cancer is fre</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43253486/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Dose-Response Metabolomics Reveals Sensitive Molecular Perturbations of Gestational 6:2 Cl-PFESA Exposure: Evidence from Rats and Human Populations.</h4>
+            <p class="en-title-sm">Dose-Response Metabolomics Reveals Sensitive Molecular Perturbations of Gestational 6:2 Cl-PFESA Exposure: Evidence from Rats and Human Populations.</p>
+          </div>
+        </div>
+        <p class="summary-sm">The compound 6:2 chlorinated polyfluorinated ether sulfonate (6:2 Cl-PFESA), a widely used alternati</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43253209/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">[Advances in the application of digital twin technology in weight management].</h4>
+            <p class="en-title-sm">[Advances in the application of digital twin technology in weight management].</p>
+          </div>
+        </div>
+        <p class="summary-sm">Amid the complex health challenge posed by obesity-a condition driven by multiple, interwoven factor</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251113/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Carboxymethyl cellulose-tea tree oil composite coating maintains postharvest stability and antioxidant defence in sweet orange (Citrus sinensis L.).</h4>
+            <p class="en-title-sm">Carboxymethyl cellulose-tea tree oil composite coating maintains postharvest stability and antioxidant defence in sweet orange (Citrus sinensis L.).</p>
+          </div>
+        </div>
+        <p class="summary-sm">Sweet orange fruits undergo substantial postharvest deterioration during storage, largely associated</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251063/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">A Qualitative Exploration of Intuitive Eating in Workplace Wellness Programs: Perspectives of Nutrition Experts and Wellness Managers.</h4>
+            <p class="en-title-sm">A Qualitative Exploration of Intuitive Eating in Workplace Wellness Programs: Perspectives of Nutrition Experts and Wellness Managers.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Workplace wellness programs have traditionally emphasized weight loss despite limited lo</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43250806/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">TAS1R3-GLP-2 axis drives diet-induced obesity by regulating intestinal nutrient absorption.</h4>
+            <p class="en-title-sm">TAS1R3-GLP-2 axis drives diet-induced obesity by regulating intestinal nutrient absorption.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Obesity is typically framed as a disorder of excess energy intake, yet intestinal mechan</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251046/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Message Framing of GLP-1 Receptor Agonists: Effects on Weight Stigma and GLP- 1 Policy Support.</h4>
+            <p class="en-title-sm">Message Framing of GLP-1 Receptor Agonists: Effects on Weight Stigma and GLP- 1 Policy Support.</p>
+          </div>
+        </div>
+        <p class="summary-sm">A prevailing narrative in media discourse is that use of GLP-1 receptor agonists (i.e. GLP-1s) is of</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251559/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Metabolomics-based prediction of type 2 diabetes in two independent high-risk populations and potential modification effect by an intensive lifestyle intervention.</h4>
+            <p class="en-title-sm">Metabolomics-based prediction of type 2 diabetes in two independent high-risk populations and potential modification effect by an intensive lifestyle intervention.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Biomarkers are increasingly recognized as valuable tools for early disease prediction, enabling inte</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43251045/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">A Social-Ecological Perspective on Weight Regain Influencers: A Qualitative Study of Adults Post-Bariatric Surgery and Lifestyle Interventions.</h4>
+            <p class="en-title-sm">A Social-Ecological Perspective on Weight Regain Influencers: A Qualitative Study of Adults Post-Bariatric Surgery and Lifestyle Interventions.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Weight regain has emerged as a critical global public health challenge. This study aimed</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43252296/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Cytotoxic T Lymphocyte and Natural Killer T-Cell Immunotherapy in Advanced Lung Adenocarcinoma Patient: A Case Report.</h4>
+            <p class="en-title-sm">Cytotoxic T Lymphocyte and Natural Killer T-Cell Immunotherapy in Advanced Lung Adenocarcinoma Patient: A Case Report.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Lung cancer is the most common cancer found in men and the leading cause of cancer-relat</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43252157/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">GLP-1 Receptor Agonists Across the Cancer Continuum: Cancer Risk, Treatment Outcomes, Safety, and Survivorship.</h4>
+            <p class="en-title-sm">GLP-1 Receptor Agonists Across the Cancer Continuum: Cancer Risk, Treatment Outcomes, Safety, and Survivorship.</p>
+          </div>
+        </div>
+        <p class="summary-sm">Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) have become increasingly important in the mana</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43252093/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Metabolic complications among people with HIV in Nigeria: Protocol for an observational study.</h4>
+            <p class="en-title-sm">Metabolic complications among people with HIV in Nigeria: Protocol for an observational study.</p>
+          </div>
+        </div>
+        <p class="summary-sm">BACKGROUND: Tenofovir disoproxil fumarate-lamivudine-dolutegravir (TLD) is the preferred first-line </p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43253438/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header-simple">
+          <span class="emoji">📄</span>
+          <div class="card-titles">
+            <h4 class="zh-title-sm">Oral semaglutide and cardiovascular protection: the weight of glycemic control.</h4>
+            <p class="en-title-sm">Oral semaglutide and cardiovascular protection: the weight of glycemic control.</p>
+          </div>
+        </div>
+        <p class="summary-sm">摘要 unavailable</p>
+        <div class="card-footer">
+          <span class="utility mid">實用性：中</span>
+          <div class="tags"><span class="tag">減重研究</span></div>
+          <a class="pubmed-link" href="https://pubmed.ncbi.nlm.nih.gov/43253093/" target="_blank">PubMed →</a>
+        </div>
+      </div>
+  </section>
+
+  <section style="animation-delay:.3s">
+    <h2>📊 主題分布</h2>
+    
+        <div class="bar-row">
+          <span class="bar-label">減重研究</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="bar-count">19</span>
+        </div>
+  </section>
+
+  <section style="animation-delay:.4s">
+    <h2>🏷️ 熱門關鍵字</h2>
+    <div class="keywords"><span class="keyword-pill">weight loss</span><span class="keyword-pill">obesity</span></div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.leepsyclinic.com/" target="_blank">🏥 李政洋身心診所</a>
+      <a href="https://blog.leepsyclinic.com/" target="_blank">📬 訂閱電子報</a>
+    </div>
+    <div class="section-divider"></div>
+    <a class="coffee" href="https://buymeacoffee.com/CYlee" target="_blank">☕ Buy Me a Coffee</a>
+    <div class="section-divider"></div>
+    <p class="footer-meta">
+      Powered by NVIDIA Nemotron 3 &middot; 資料來源：PubMed &middot;
+      <a href="https://github.com/u8901006/weight-loss" target="_blank" style="color:var(--muted)">GitHub</a>
+    </p>
+  </footer>
+</div>
+</body>
+</html>
